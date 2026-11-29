@@ -1,26 +1,33 @@
 # cduyzh Mac Apps
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [English site](https://apps.cduyzh.top/) · [中文站点](https://apps.cduyzh.top/zh.html)
 
-A simple, bilingual collection of native Mac utilities by cduyzh. Visit **[apps.cduyzh.top](https://apps.cduyzh.top/)** to explore the apps.
+Native macOS utilities by [cduyzh](https://www.cduyzh.top/).
 
-## The collection
-
-| App | What it does | Project |
+| App | What it does | Links |
 | --- | --- | --- |
-| SnapScreen | Screenshots, scrolling captures, and screen recording | [GitHub](https://github.com/cduyzh/SnapScreen) |
-| iTrans | Native menu bar translation with DeepSeek and Google engines, selection shortcuts, and an Agent Gateway | [Product page](https://apps.cduyzh.top/iTrans/) · [GitHub](https://github.com/cduyzh/iTrans) |
-| ProcessLens | Process, CPU, and memory monitoring | [GitHub](https://github.com/cduyzh/ProcessLens) |
-| DiskSweep | Find large and duplicate files | [GitHub](https://github.com/cduyzh/DiskSweep) |
-| MenuBarTidy | Organize menu bar icons | [GitHub](https://github.com/cduyzh/MenuBarTidy) |
-| WallpaperLoop | Video and photo wallpapers | [GitHub](https://github.com/cduyzh/WallpaperLoop) |
-| MediaSaver | Save video and create Live Photos and GIFs | [GitHub](https://github.com/cduyzh/MediaSaver) |
-| TouchFlow | Trackpad gestures and window control | Project information coming soon |
+| iScreenshot | Scrolling screenshots, annotation, and screen recording with system audio | [Product page](https://apps.cduyzh.top/iScreenshot/) · [GitHub (SnapScreen)](https://github.com/cduyzh/SnapScreen) |
+| iTrans | Menu bar translation of selected text using Google or DeepSeek | [Product page](https://apps.cduyzh.top/iTrans/) · [GitHub](https://github.com/cduyzh/iTrans) |
+| ProcessLens | CPU, memory, network, and port monitoring | [GitHub](https://github.com/cduyzh/ProcessLens) |
+| DiskSweep | Find large and duplicate files and move them to the Trash | [GitHub](https://github.com/cduyzh/DiskSweep) |
+| MenuBarTidy | Hide and reveal menu bar icons | [GitHub](https://github.com/cduyzh/MenuBarTidy) |
+| WallpaperLoop | Schedule video and photo wallpapers for different displays | [GitHub](https://github.com/cduyzh/WallpaperLoop) |
+| MediaSaver | Save video clips and make Live Photos or GIFs | [GitHub](https://github.com/cduyzh/MediaSaver) |
+| TouchFlow | Tile windows and switch desktops with trackpad gestures | Public project page pending |
 
-## Run locally
+## Edit and preview
 
-This is a static website with no build step or runtime dependencies. Open `index.html` in a browser or serve the repository with any static HTTP server. English is the default page; `zh.html` is the Simplified Chinese version. `en.html` redirects visitors from the earlier English URL to the homepage.
+Use Node.js 24. The site has zero npm dependencies.
 
-App descriptions and links are maintained in each HTML page, with icons in `assets/icons/` and shared styles in `styles.css`. The pages include canonical URLs, reciprocal language annotations, and JSON-LD; `sitemap.xml` and `robots.txt` describe the intended production URLs. Search indexing depends on deployment and search engine processing.
+```sh
+npm run check
+npm run preview
+```
 
-Created by [cduyzh](https://www.cduyzh.top/).
+The preview serves `dist/` and prints its local URL. `npm run build` generates the same static files without running the checks. Edit the bilingual text and app links in [`content/apps.json`](content/apps.json). The shared HTML template is in [`src/render.mjs`](src/render.mjs), and colors, type, and layout are in [`styles.css`](styles.css).
+
+## Publish
+
+GitHub Actions checks pull requests and packages the pre-rendered portal from `main` into a release tagged `portal-<commit>`. Tencent Cloud checks for that release, verifies its archive, switches the active portal, and runs production checks. The product sites maintain their own releases. See the [deployment runbook](docs/deployment.md) for status and rollback commands.
+
+English is served at `/` and Simplified Chinese at `/zh.html`. The legacy `/en.html` address redirects to `/`. The build writes HTML, language alternates, JSON-LD, the portal sitemap, and discovery text. The generated `robots.txt` also references the two product sitemaps. See the [SEO and GEO notes](docs/seo-geo.md) for the keyword map and search monitoring.

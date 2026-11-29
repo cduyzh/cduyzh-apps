@@ -1,0 +1,200 @@
+{
+  "site": {
+    "baseUrl": "https://apps.cduyzh.top",
+    "author": {
+      "name": "cduyzh",
+      "url": "https://www.cduyzh.top/",
+      "githubUrl": "https://github.com/cduyzh"
+    },
+    "productSitemaps": ["/iScreenshot/sitemap.xml", "/iTrans/sitemap.xml"],
+    "locales": {
+      "en": {
+        "lang": "en",
+        "path": "/",
+        "name": "cduyzh Mac Apps",
+        "title": "Mac Apps for Screenshots, Translation & Disk Cleanup | cduyzh",
+        "description": "Explore native Mac apps for scrolling screenshots, screen recording, menu bar translation, disk cleanup, process monitoring, and trackpad gestures.",
+        "heading": "Native Mac apps",
+        "intro": "Mac utilities by cduyzh for screen capture, selected-text translation, disk cleanup, and more.",
+        "faq": [
+          {
+            "question": "How do I take a scrolling screenshot on a Mac?",
+            "answer": "In iScreenshot, select the area you want to capture and start scrolling capture. Scroll with your trackpad or mouse wheel and iScreenshot stitches the frames into one long image. Automatic scrolling is also available with macOS Accessibility permission."
+          },
+          {
+            "question": "How do I translate selected text on a Mac?",
+            "answer": "Select text in a supported app and press your iTrans shortcut to open the translation. You can choose between Google and DeepSeek. The DeepSeek option uses your own API key."
+          }
+        ]
+      },
+      "zh-CN": {
+        "lang": "zh-CN",
+        "path": "/zh.html",
+        "name": "cduyzh Mac 工具集",
+        "title": "Mac 原生工具集｜长截图与录屏、划词翻译、磁盘清理 · cduyzh",
+        "description": "cduyzh 的 Mac 原生应用集合，涵盖滚动长截图、系统声音录屏、菜单栏划词翻译、重复文件查找、进程监控和触控板手势。",
+        "heading": "Mac 原生工具集",
+        "intro": "cduyzh 开发的 Mac 应用，用于长截图、划词翻译、磁盘清理和管理窗口。",
+        "faq": [
+          {
+            "question": "Mac 怎么截取滚动长图？",
+            "answer": "在 iScreenshot 中框选要截取的区域，进入滚动截图模式，用触控板或鼠标滚轮往下滚动，应用会把画面拼成一张长图。授予 macOS 辅助功能权限后，也可以自动滚动截图。"
+          },
+          {
+            "question": "Mac 怎么用快捷键翻译选中的文字？",
+            "answer": "在支持的应用里选中文字，按下为 iTrans 设置的快捷键即可查看译文。可以选择 Google 或 DeepSeek，后者需要配置自己的 API Key。"
+          }
+        ]
+      }
+    }
+  },
+  "apps": [
+    {
+      "id": "iscreenshot",
+      "name": "iScreenshot",
+      "icon": "assets/icons/iScreenshot.png",
+      "githubUrl": "https://github.com/cduyzh/SnapScreen",
+      "locales": {
+        "en": {
+          "title": "iScreenshot",
+          "category": "Screenshots & recording",
+          "description": "Take scrolling screenshots, annotate captures, and record your screen with system audio.",
+          "url": "https://apps.cduyzh.top/iScreenshot/"
+        },
+        "zh-CN": {
+          "title": "iScreenshot 极速截屏",
+          "category": "截图与录屏",
+          "description": "截取滚动长图、给截图加标注，也能录制屏幕和系统声音。",
+          "url": "https://apps.cduyzh.top/iScreenshot/zh.html"
+        }
+      }
+    },
+    {
+      "id": "itrans",
+      "name": "iTrans",
+      "icon": "assets/icons/TransBar.png",
+      "githubUrl": "https://github.com/cduyzh/iTrans",
+      "locales": {
+        "en": {
+          "title": "iTrans",
+          "category": "Menu bar translation",
+          "description": "Translate selected text with a keyboard shortcut using Google or a DeepSeek API key.",
+          "url": "https://apps.cduyzh.top/iTrans/"
+        },
+        "zh-CN": {
+          "title": "iTrans 极译 AI",
+          "category": "菜单栏翻译",
+          "description": "选中文字后按快捷键翻译，支持 Google，也可使用自己的 DeepSeek API Key。",
+          "url": "https://apps.cduyzh.top/iTrans/zh.html"
+        }
+      }
+    },
+    {
+      "id": "processlens",
+      "name": "ProcessLens",
+      "icon": "assets/icons/ProcessLens.png",
+      "githubUrl": "https://github.com/cduyzh/ProcessLens",
+      "locales": {
+        "en": {
+          "title": "ProcessLens",
+          "category": "Process monitor",
+          "description": "Check CPU, memory, and network usage by process, and find which app is using a port."
+        },
+        "zh-CN": {
+          "title": "ProcessLens 进程监视器",
+          "category": "系统监控",
+          "description": "查看各进程的 CPU、内存和网络占用，定位占用端口的应用。"
+        }
+      }
+    },
+    {
+      "id": "disksweep",
+      "name": "DiskSweep",
+      "icon": "assets/icons/DiskSweep.png",
+      "githubUrl": "https://github.com/cduyzh/DiskSweep",
+      "locales": {
+        "en": {
+          "title": "DiskSweep",
+          "category": "Disk cleanup",
+          "description": "Find large and duplicate files, see what's taking up disk space, and move unwanted files to the Trash."
+        },
+        "zh-CN": {
+          "title": "DiskSweep 磁盘清理大师",
+          "category": "磁盘清理",
+          "description": "查找占用磁盘空间的大文件和重复文件，把不需要的文件移到废纸篓。"
+        }
+      }
+    },
+    {
+      "id": "menubartidy",
+      "name": "MenuBarTidy",
+      "icon": "assets/icons/MenuBarTidy.png",
+      "githubUrl": "https://github.com/cduyzh/MenuBarTidy",
+      "locales": {
+        "en": {
+          "title": "MenuBarTidy",
+          "category": "Menu bar organizer",
+          "description": "Hide menu bar icons you rarely use and show them again when you need them."
+        },
+        "zh-CN": {
+          "title": "MenuBarTidy 菜单栏管家",
+          "category": "菜单栏整理",
+          "description": "隐藏不常用的菜单栏图标，需要时再展开。"
+        }
+      }
+    },
+    {
+      "id": "wallpaperloop",
+      "name": "WallpaperLoop",
+      "icon": "assets/icons/WallpaperLoop.png",
+      "githubUrl": "https://github.com/cduyzh/WallpaperLoop",
+      "locales": {
+        "en": {
+          "title": "WallpaperLoop",
+          "category": "Dynamic wallpapers",
+          "description": "Set video or photo wallpapers and schedule when they change on each display."
+        },
+        "zh-CN": {
+          "title": "WallpaperLoop 动态壁纸",
+          "category": "桌面壁纸",
+          "description": "给不同显示器设置视频或照片壁纸，再按时间自动切换。"
+        }
+      }
+    },
+    {
+      "id": "mediasaver",
+      "name": "MediaSaver",
+      "icon": "assets/icons/MediaSaver.png",
+      "githubUrl": "https://github.com/cduyzh/MediaSaver",
+      "locales": {
+        "en": {
+          "title": "MediaSaver",
+          "category": "Video & GIF tools",
+          "description": "Save videos from supported sites and convert clips into Live Photos or GIFs."
+        },
+        "zh-CN": {
+          "title": "MediaSaver 媒体收藏家",
+          "category": "视频与动图",
+          "description": "保存受支持网站的视频，把片段转成实况照片或 GIF。"
+        }
+      }
+    },
+    {
+      "id": "touchflow",
+      "name": "TouchFlow",
+      "icon": "assets/icons/TouchFlow.png",
+      "locales": {
+        "en": {
+          "title": "TouchFlow",
+          "category": "Trackpad gestures",
+          "description": "Tile windows with trackpad corner taps and switch desktops with three-finger swipes."
+        },
+        "zh-CN": {
+          "title": "TouchFlow 触控流",
+          "category": "触控板手势",
+          "description": "按住 Fn 轻点触控板四角来分屏，三指滑动切换桌面。"
+        }
+      }
+    }
+  ]
+}

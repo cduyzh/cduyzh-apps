@@ -1,0 +1,41 @@
+apps.cduyzh.top {
+	encode zstd gzip
+	root * /srv/mac-apps-root
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	@portal_en path /en /en/ /en.html /index.html
+	@portal_zh path /zh /zh/
+	@portal_release path /release.json
+	@portal_files path / /zh.html /styles.css /robots.txt /sitemap.xml /llms.txt /llms-full.txt /assets /assets/*
+	@private_portal path /.portal /.portal/* /*.bak
+	@app_zh path_regexp app_zh ^/([a-zA-Z0-9_-]+)/zh/?$
+
+	route {
+		respond @private_portal 404
+		redir @portal_en / 308
+		rewrite @portal_zh /zh.html
+
+		handle @portal_release {
+			root * /srv/mac-apps-root/.portal
+			header Cache-Control "no-store"
+			file_server
+		}
+
+		handle @portal_files {
+			root * /srv/mac-apps-root/.portal/current
+			header Cache-Control "public, max-age=0, must-revalidate"
+			file_server
+		}
+
+		handle {
+			rewrite @app_zh /{re.app_zh.1}/zh.html
+			header Cache-Control "public, max-age=3600, must-revalidate"
+			file_server
+		}
+	}
+}

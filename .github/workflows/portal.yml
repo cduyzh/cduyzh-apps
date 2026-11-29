@@ -1,0 +1,111 @@
+name: Mac Apps portal
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Portal checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout the exact revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -c http.extraheader="AUTHORIZATION: bearer $GH_TOKEN" fetch --depth=1 origin "$GITHUB_SHA"
+          git archive FETCH_HEAD | tar -xf -
+      - name: Run the pre-render and content gates
+        run: |
+          set -euo pipefail
+          node --version
+          npm run check
+          python3 deploy/test_deploy_portal.py
+      - name: Validate the release archive
+        run: |
+          set -euo pipefail
+          python3 scripts/deploy-portal.py package --source dist --output portal.zip --commit "$GITHUB_SHA"
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile('portal.zip') as archive:
+              names = archive.namelist()
+              assert names == sorted(names)
+              assert 'release.json' in names
+          print('portal.zip is valid')
+          PY
+
+  publish:
+    name: Publish and verify production
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    environment:
+      name: production
+      url: https://apps.cduyzh.top/
+    concurrency:
+      group: cduyzh-apps-production
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout the exact revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -c http.extraheader="AUTHORIZATION: bearer $GH_TOKEN" fetch --depth=1 origin "$GITHUB_SHA"
+          git archive FETCH_HEAD | tar -xf -
+      - name: Build the release archive
+        run: python3 scripts/deploy-portal.py package --source dist --output portal.zip --commit "$GITHUB_SHA"
+      - name: Publish the immutable release
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="portal-$GITHUB_SHA"
+          digest="sha256:$(sha256sum portal.zip | cut -d ' ' -f 1)"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            remote_digest="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" \
+              --jq '.assets[] | select(.name == "portal.zip" and .state == "uploaded") | .digest')"
+            test "$digest" = "$remote_digest"
+          else
+            gh release create "$tag" portal.zip --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" --title "Mac Apps portal ${GITHUB_SHA:0:12}" \
+              --notes "Pre-rendered English and Simplified Chinese portal from $GITHUB_SHA."
+          fi
+      - name: Wait for Tencent Cloud to activate the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          current_main() {
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha
+          }
+          for attempt in {1..36}; do
+            if curl --fail --silent --show-error --max-time 5 --header 'Cache-Control: no-cache' \
+                "https://apps.cduyzh.top/release.json?revision=$GITHUB_SHA" |
+                jq --exit-status --arg commit "$GITHUB_SHA" '.commit == $commit' >/dev/null; then
+              echo "Production is serving $GITHUB_SHA"
+              exit 0
+            fi
+            if main="$(current_main)" && [[ "$main" != "$GITHUB_SHA" ]]; then
+              echo "A newer commit will be deployed instead"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Tencent Cloud did not activate $GITHUB_SHA within the deployment window" >&2
+          exit 1

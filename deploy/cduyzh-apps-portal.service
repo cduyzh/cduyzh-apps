@@ -1,0 +1,16 @@
+[Unit]
+Description=Activate the validated Mac Apps portal release
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+UMask=0022
+ExecStart=/usr/bin/python3 /opt/cduyzh/deploy/deploy-portal.py pull
+TimeoutStartSec=4min
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/cduyzh/apps/mac-apps/.portal

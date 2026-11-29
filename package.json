@@ -1,0 +1,13 @@
+{
+  "name": "cduyzh-mac-apps",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "npm run build && node --test scripts/check.mjs",
+    "preview": "node scripts/preview.mjs"
+  }
+}

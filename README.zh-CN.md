@@ -1,26 +1,33 @@
 # cduyzh Mac 工具集
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) · [中文站点](https://apps.cduyzh.top/zh.html) · [English site](https://apps.cduyzh.top/)
 
-一个简洁的双语 Mac 原生工具集合，由 cduyzh 开发。访问 **[apps.cduyzh.top](https://apps.cduyzh.top/)** 浏览各款应用。
+[cduyzh](https://www.cduyzh.top/) 开发的 macOS 原生应用。
 
-## 工具介绍
-
-| 应用 | 功能 | 项目地址 |
+| 应用 | 功能 | 入口 |
 | --- | --- | --- |
-| SnapScreen（极速截屏） | 截图、长截图和屏幕录制 | [GitHub](https://github.com/cduyzh/SnapScreen) |
-| iTrans（极译 AI） | 支持 DeepSeek 与 Google、划词翻译和 Agent Gateway 的原生菜单栏翻译工具 | [产品页](https://apps.cduyzh.top/iTrans/zh.html) · [GitHub](https://github.com/cduyzh/iTrans) |
-| ProcessLens（进程监视器） | 监测进程、CPU 和内存 | [GitHub](https://github.com/cduyzh/ProcessLens) |
-| DiskSweep（磁盘清理大师） | 查找大文件和重复文件 | [GitHub](https://github.com/cduyzh/DiskSweep) |
-| MenuBarTidy（菜单栏管家） | 整理菜单栏图标 | [GitHub](https://github.com/cduyzh/MenuBarTidy) |
-| WallpaperLoop（动态壁纸） | 设置视频和图片壁纸 | [GitHub](https://github.com/cduyzh/WallpaperLoop) |
-| MediaSaver（媒体收藏家） | 收藏视频并制作 Live Photo 和 GIF | [GitHub](https://github.com/cduyzh/MediaSaver) |
-| TouchFlow（触控流） | 触控板手势和窗口操作 | 项目资料整理中 |
+| iScreenshot 极速截屏 | 滚动长截图、截图标注和系统声音录屏 | [产品页](https://apps.cduyzh.top/iScreenshot/zh.html) · [GitHub（SnapScreen）](https://github.com/cduyzh/SnapScreen) |
+| iTrans 极译 AI | 用 Google 或 DeepSeek 在菜单栏翻译选中的文字 | [产品页](https://apps.cduyzh.top/iTrans/zh.html) · [GitHub](https://github.com/cduyzh/iTrans) |
+| ProcessLens 进程监视器 | 查看 CPU、内存、网络和端口占用 | [GitHub](https://github.com/cduyzh/ProcessLens) |
+| DiskSweep 磁盘清理大师 | 查找大文件和重复文件，将不需要的文件移到废纸篓 | [GitHub](https://github.com/cduyzh/DiskSweep) |
+| MenuBarTidy 菜单栏管家 | 隐藏和展开菜单栏图标 | [GitHub](https://github.com/cduyzh/MenuBarTidy) |
+| WallpaperLoop 动态壁纸 | 为不同显示器设置视频和照片壁纸，按时间切换 | [GitHub](https://github.com/cduyzh/WallpaperLoop) |
+| MediaSaver 媒体收藏家 | 保存视频，制作实况照片或 GIF | [GitHub](https://github.com/cduyzh/MediaSaver) |
+| TouchFlow 触控流 | 用触控板手势给窗口分屏、切换桌面 | 项目页暂未公开 |
 
-## 本地运行
+## 编辑与预览
 
-这是无需构建或运行时依赖的静态网站。直接在浏览器打开 `index.html`，或使用任意静态 HTTP 服务器运行。首页默认显示英文，`zh.html` 为简体中文版；旧英文地址 `en.html` 会跳转至首页。
+使用 Node.js 24。项目没有 npm 依赖。
 
-应用简介和链接分别维护在两种语言的 HTML 页面中，图标位于 `assets/icons/`，共享样式位于 `styles.css`。页面包含 canonical、双向语言标记和 JSON-LD；`sitemap.xml` 与 `robots.txt` 使用预定的线上地址。搜索引擎收录取决于部署情况和后续抓取。
+```sh
+npm run check
+npm run preview
+```
 
-作者：[cduyzh](https://www.cduyzh.top/)。
+预览服务从 `dist/` 提供页面，并在终端输出访问地址。只生成静态文件时可运行 `npm run build`。双语文案和应用链接在 [`content/apps.json`](content/apps.json)，共用的页面模板在 [`src/render.mjs`](src/render.mjs)，颜色、字号和布局在 [`styles.css`](styles.css)。
+
+## 自动发布
+
+GitHub Actions 校验拉取请求，将 `main` 上通过检查的预渲染产物打包为 `portal-<commit>` Release。腾讯云定时检查 Release，验证压缩包后切换线上版本，再检查实际响应。产品子站分别发布。查看部署状态和回滚命令见[发布手册](docs/deployment.md)。
+
+英文首页使用 `/`，简体中文使用 `/zh.html`，旧英文入口 `/en.html` 跳转到 `/`。构建会生成静态 HTML、语言标记、JSON-LD、门户 sitemap 和文本索引。`robots.txt` 同时指向两个产品子站的 sitemap。关键词分配与搜索表现的跟踪方式见 [SEO 与 GEO 说明](docs/seo-geo.md)。

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a new validated Mac Apps portal release
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=3min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target
