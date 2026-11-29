@@ -117,7 +117,13 @@ def package(source, output, commit):
         raise ValueError("Build output exceeds the bundle size limit")
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
         for name, data in sorted(contents.items()):
-            bundle.writestr(name, data)
+            # Keep archive metadata stable so rebuilding one commit produces the
+            # same release asset, even when the build runs at a different time.
+            entry = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            bundle.writestr(entry, data)
 
 
 def unpack(content, release, commit):

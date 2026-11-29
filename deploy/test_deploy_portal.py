@@ -1,9 +1,11 @@
 import importlib.util
+import hashlib
 import io
 import json
 from pathlib import Path
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -50,6 +52,12 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual((release / "assets/favicon.svg").read_bytes(), b"asset")
         with self.assertRaisesRegex(ValueError, "revision"):
             portal.unpack(bundle, self.base / "wrong", "b" * 40)
+
+    def test_bundle_remains_reproducible_across_zip_timestamp_boundaries(self):
+        first = self.package()
+        time.sleep(2.1)
+        second = self.package()
+        self.assertEqual(hashlib.sha256(first).digest(), hashlib.sha256(second).digest())
 
     def test_bundle_excludes_product_subsites_and_unsafe_filenames(self):
         (self.root / "iScreenshot").mkdir()

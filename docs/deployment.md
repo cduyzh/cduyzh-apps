@@ -39,15 +39,23 @@ PY
 docker exec -i cduyzh-caddy caddy adapt --config - --adapter caddyfile --validate < "$candidate" > /dev/null
 cp -p "$stack/Caddyfile" "$backup"
 cat "$candidate" > "$stack/Caddyfile"
-if ! docker exec cduyzh-caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile; then
+
+# The production Caddy admin API is disabled. Restart the Compose service so
+# the file-mounted Caddyfile is loaded by the container.
+if ! (cd "$stack" && docker compose restart caddy); then
     cat "$backup" > "$stack/Caddyfile"
-    docker exec cduyzh-caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+    (cd "$stack" && docker compose restart caddy)
+    exit 1
+fi
+if ! (cd "$stack" && docker compose ps --status running --services | grep -qx caddy); then
+    cat "$backup" > "$stack/Caddyfile"
+    (cd "$stack" && docker compose restart caddy)
     exit 1
 fi
 rm -f "$candidate"
 ```
 
-第一次切换路由后，`/release.json` 应返回 `{"commit":"legacy"}`。核对 `/` 和 `/zh.html` 仍是迁移前的页面，`/en.html` 和 `/index.html` 返回 308，`/iTrans/`、`/iScreenshot/` 及其 `zh.html` 正常。现有 Caddyfile 是文件级挂载，修改内容时保留文件的 inode，因此上面在验证配置后原位写入。
+第一次切换路由后，`/release.json` 应返回 `{"commit":"legacy"}`。核对 `/` 和 `/zh.html` 仍是迁移前的页面，`/en.html` 和 `/index.html` 返回 308，`/iTrans/`、`/iScreenshot/` 及其 `zh.html` 正常。现有 Caddyfile 是文件级挂载，修改内容时保留文件的 inode，因此上面在验证配置后原位写入，再通过 Compose 重启加载。
 
 ```bash
 sudo install -m 0644 deploy/cduyzh-apps-portal.service deploy/cduyzh-apps-portal.timer /etc/systemd/system/
