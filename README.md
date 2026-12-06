@@ -7,7 +7,7 @@ Native macOS utilities by [cduyzh](https://www.cduyzh.top/).
 | App | What it does | Links |
 | --- | --- | --- |
 | iScreenshot | Scrolling screenshots, annotation, and screen recording with system audio | [Product page](https://apps.cduyzh.top/iScreenshot/) · [GitHub (SnapScreen)](https://github.com/cduyzh/SnapScreen) |
-| iTrans | Menu bar translation of selected text using Google or DeepSeek | [Product page](https://apps.cduyzh.top/iTrans/) · [GitHub](https://github.com/cduyzh/iTrans) |
+| iTrans | Translate selected text with Google, DeepSeek, or the local Magpie gateway/Codex CLI | [Product page](https://apps.cduyzh.top/iTrans/) · [GitHub](https://github.com/cduyzh/iTrans) |
 | ProcessLens | CPU, memory, network, and port monitoring | [GitHub](https://github.com/cduyzh/ProcessLens) |
 | DiskSweep | Find large and duplicate files and move them to the Trash | [GitHub](https://github.com/cduyzh/DiskSweep) |
 | MenuBarTidy | Hide and reveal menu bar icons | [GitHub](https://github.com/cduyzh/MenuBarTidy) |

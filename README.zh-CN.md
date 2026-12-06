@@ -7,7 +7,7 @@
 | 应用 | 功能 | 入口 |
 | --- | --- | --- |
 | iScreenshot 极速截屏 | 滚动长截图、截图标注和系统声音录屏 | [产品页](https://apps.cduyzh.top/iScreenshot/zh.html) · [GitHub（SnapScreen）](https://github.com/cduyzh/SnapScreen) |
-| iTrans 极译 AI | 用 Google 或 DeepSeek 在菜单栏翻译选中的文字 | [产品页](https://apps.cduyzh.top/iTrans/zh.html) · [GitHub](https://github.com/cduyzh/iTrans) |
+| iTrans 极译 AI | 用 Google、DeepSeek 或本地 Magpie 网关/Codex CLI 翻译选中文字 | [产品页](https://apps.cduyzh.top/iTrans/zh.html) · [GitHub](https://github.com/cduyzh/iTrans) |
 | ProcessLens 进程监视器 | 查看 CPU、内存、网络和端口占用 | [GitHub](https://github.com/cduyzh/ProcessLens) |
 | DiskSweep 磁盘清理大师 | 查找大文件和重复文件，将不需要的文件移到废纸篓 | [GitHub](https://github.com/cduyzh/DiskSweep) |
 | MenuBarTidy 菜单栏管家 | 隐藏和展开菜单栏图标 | [GitHub](https://github.com/cduyzh/MenuBarTidy) |

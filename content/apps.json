@@ -23,7 +23,7 @@
           },
           {
             "question": "How do I translate selected text on a Mac?",
-            "answer": "Select text in a supported app and press your iTrans shortcut to open the translation. You can choose between Google and DeepSeek. The DeepSeek option uses your own API key."
+            "answer": "Select text in a supported app and press your iTrans shortcut. Choose Google, your own DeepSeek API key, or the local Magpie gateway/Codex CLI. The local route reuses credentials already configured on your Mac, so no additional API key is needed in iTrans. Models and supported reasoning levels are discovered live; None is available only when the selected model supports it. Text still goes to the chosen translation provider."
           }
         ]
       },
@@ -42,7 +42,7 @@
           },
           {
             "question": "Mac 怎么用快捷键翻译选中的文字？",
-            "answer": "在支持的应用里选中文字，按下为 iTrans 设置的快捷键即可查看译文。可以选择 Google 或 DeepSeek，后者需要配置自己的 API Key。"
+            "answer": "在支持的应用里选中文字，按 iTrans 快捷键即可翻译。可选 Google、个人 DeepSeek API Key，或本地 Magpie 网关/Codex CLI；本地通道复用 Mac 上已配置的凭证，不必在 iTrans 另填 Key。模型与思考程度实时读取，None 仅在所选模型支持时可用。文本仍会发送给所选翻译服务。"
           }
         ]
       }
@@ -78,13 +78,13 @@
         "en": {
           "title": "iTrans",
           "category": "Menu bar translation",
-          "description": "Translate selected text with a keyboard shortcut using Google or a DeepSeek API key.",
+          "description": "Translate selected text with Google, your DeepSeek API key, or the local Magpie gateway/Codex CLI using existing credentials.",
           "url": "https://apps.cduyzh.top/iTrans/"
         },
         "zh-CN": {
           "title": "iTrans 极译 AI",
           "category": "菜单栏翻译",
-          "description": "选中文字后按快捷键翻译，支持 Google，也可使用自己的 DeepSeek API Key。",
+          "description": "快捷键翻译选中文字，支持 Google、DeepSeek API，以及复用本机凭证的 Magpie 网关/Codex CLI。",
           "url": "https://apps.cduyzh.top/iTrans/zh.html"
         }
       }
